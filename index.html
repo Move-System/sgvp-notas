@@ -463,7 +463,7 @@
   <header class="masthead">
     <p class="produto">SGVP · Sistema de Gestão de Votação e Plenário</p>
     <h1>Notas de Versão</h1>
-    <p class="sub">16 edições publicadas<br>Atualizado em 6 de novembro de 2026</p>
+    <p class="sub">17 edições publicadas<br>Atualizado em 19 de novembro de 2026</p>
   </header>
 
   <div class="layout">
@@ -472,7 +472,13 @@
       <h2>Edições</h2>
       <ol>
         <li>
-          <a href="#v2-17-0" aria-current="true">
+          <a href="#v2-18-0" aria-current="true">
+            <span class="v">V. 2.18.0</span>
+            <span class="d">19 nov 2026</span>
+          </a>
+        </li>
+        <li>
+          <a href="#v2-17-0">
             <span class="v">V. 2.17.0</span>
             <span class="d">6 nov 2026</span>
           </a>
@@ -572,10 +578,127 @@
 
     <main>
 
-      <article class="release" id="v2-17-0">
+      <article class="release" id="v2-18-0">
         <header class="release-head">
           <p class="eyebrow">
             <span class="selo">Versão vigente</span>
+            <span>19 de novembro de 2026</span>
+          </p>
+          <h2 class="versao">Versão <span class="num">2.18.0</span></h2>
+          <dl class="ficha">
+            <div><dt>Painel</dt><dd>v2.18.0</dd></div>
+            <div><dt>Serviço</dt><dd>v0.19.0</dd></div>
+            <div><dt>Itens</dt><dd>21</dd></div>
+          </dl>
+        </header>
+
+        <section class="grupo g-novo">
+          <div class="grupo-titulo">
+            <h3>Novidades</h3><span class="linha"></span><span class="conta">1</span>
+          </div>
+
+          <div class="area">
+            <h4>Tribuna</h4>
+            <ul>
+              <li>Sorteio da ordem dos inscritos na tribuna pelas telas da Mesa, com aviso ao vereador. Sortear de novo pede a senha fornecida pelo administrador.</li>
+            </ul>
+          </div>
+
+        </section>
+
+        <section class="grupo g-melhoria">
+          <div class="grupo-titulo">
+            <h3>Melhorias</h3><span class="linha"></span><span class="conta">8</span>
+          </div>
+
+          <div class="area">
+            <h4>Instalação na câmara</h4>
+            <ul>
+              <li>Os arquivos do sistema podem ficar num armazenamento compatível instalado na própria câmara, com endereço público configurável.</li>
+              <li>Transcrição, reconhecimento facial e envio de e-mail podem ser desligados por instalação. Quem tentar usar um recurso desligado recebe um aviso claro.</li>
+              <li>As telas escondem o login por Face ID, a recuperação de senha e a transcrição quando a instalação não oferece esses recursos.</li>
+              <li>O fuso horário da instalação passa a ser configurável.</li>
+              <li>As telas deixam de depender de servidores externos para carregar scripts e fontes.</li>
+            </ul>
+          </div>
+
+          <div class="area">
+            <h4>Integração</h4>
+            <ul>
+              <li>Quando a importação de dados de um sistema legislativo integrado falha, a mensagem passa a dizer o motivo.</li>
+            </ul>
+          </div>
+
+          <div class="area">
+            <h4>Tribuna</h4>
+            <ul>
+              <li>O envio do áudio da fala para a transcrição passa a ser feito em segundo plano, sem segurar a tela.</li>
+            </ul>
+          </div>
+
+          <div class="area">
+            <h4>Segurança</h4>
+            <ul>
+              <li>Atualização da plataforma do painel com correção de vulnerabilidades em dependências.</li>
+            </ul>
+          </div>
+
+        </section>
+
+        <section class="grupo g-correcao">
+          <div class="grupo-titulo">
+            <h3>Correções</h3><span class="linha"></span><span class="conta">12</span>
+          </div>
+
+          <div class="area">
+            <h4>Votação</h4>
+            <ul>
+              <li>Na votação secreta, o relatório e algumas telas mostravam informações que permitiam ligar o voto ao vereador, e o placar aparecia mesmo configurado para ficar oculto. O voto passa a ser guardado de forma anônima desde o registro.</li>
+              <li>Os avisos de votação e de discussão nem sempre apareciam na tela do vereador, ou fechavam antes da hora.</li>
+            </ul>
+          </div>
+
+          <div class="area">
+            <h4>Sessão</h4>
+            <ul>
+              <li>Ao finalizar uma chamada, a seguinte podia abrir sozinha enquanto a tela informava que a chamada tinha sido finalizada.</li>
+              <li>As telas do operador só mostravam o que outra estação tinha feito (documento em votação ou em discussão, troca de momento) depois de atualizar a página.</li>
+              <li>Sem internet, a tela do operador continuava mostrando "Conectado" e não se reconectava sozinha quando a conexão voltava.</li>
+              <li>Encerrar a discussão e ir para a votação dava erro quando não havia orador na discussão.</li>
+            </ul>
+          </div>
+
+          <div class="area">
+            <h4>Operador</h4>
+            <ul>
+              <li>Abrir e encerrar votação, iniciar tribuna e finalizar momento pela barra lateral mostravam sucesso sem a ação ter sido executada.</li>
+              <li>A aba Vereadores ficava carregando sem fim, e as cores da votação na barra lateral ficavam ilegíveis.</li>
+            </ul>
+          </div>
+
+          <div class="area">
+            <h4>Usuários</h4>
+            <ul>
+              <li>O logout remoto não desconectava os vereadores, e o status de conexão mostrado no painel não era confiável.</li>
+              <li>Na edição de usuário, a auditoria aparecia para perfis sem permissão, e uma recusa de acesso era mostrada como queda de conexão.</li>
+            </ul>
+          </div>
+
+          <div class="area">
+            <h4>Tribuna</h4>
+            <ul>
+              <li>As telas novas de tribuna e de discussão não gravavam o áudio da fala para a transcrição.</li>
+              <li>A consulta das inscrições na tribuna fazia as telas da Mesa recarregarem repetidas vezes, e mudanças na pauta durante a sessão não chegavam às telas.</li>
+            </ul>
+          </div>
+
+        </section>
+
+      </article>
+
+      <article class="release" id="v2-17-0">
+        <header class="release-head">
+          <p class="eyebrow">
             <span>6 de novembro de 2026</span>
           </p>
           <h2 class="versao">Versão <span class="num">2.17.0</span></h2>
