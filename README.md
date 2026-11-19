@@ -12,7 +12,7 @@ Página pública com o histórico de atualizações do **SGVP — Sistema de Ges
 2. No artigo que deixou de ser o mais recente, remova `<span class="selo">Versão vigente</span>` — só a versão do topo leva o selo.
 3. Acrescente a entrada no índice (`nav.indice`), também no topo.
 4. Atualize, no cabeçalho, o número de edições e a data de "Atualizado em".
-5. `git commit` e `git push` na `main`. O GitHub Pages publica sozinho em cerca de um minuto.
+5. `git commit` e `git push` na `main`. O workflow `.github/workflows/pages.yml` publica no GitHub Pages em cerca de um minuto. A publicação é por Actions, e não pela branch, porque o build da branch baixa o submódulo `knowledge/`, que é privado, e falha.
 
 ### Convenções do conteúdo
 
