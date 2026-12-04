@@ -40,7 +40,9 @@ jobs:
           git config user.name "sgvp-release-bot"
           git config user.email "release-bot@users.noreply.github.com"
           ABERTO=$(gh pr list --head "$BRANCH" --state open --json number -q '.[0].number')
-          if [ -n "$ABERTO" ]; then
+          # Rascunho em andamento = branch remota com commit que a main ainda não tem (com ou sem PR:
+          # sem NOTAS_PAT o PR é aberto à mão pelo link do Discord, e o par pode chegar antes disso).
+          if git rev-parse -q --verify "origin/$BRANCH" >/dev/null && [ -n "$(git log --oneline "origin/main..origin/$BRANCH")" ]; then
             git checkout -B "$BRANCH" "origin/$BRANCH"
           else
             git checkout -B "$BRANCH" origin/main
@@ -59,7 +61,10 @@ jobs:
 
       - name: Commit e PR
         env:
-          GH_TOKEN: ${{ github.token }}
+          # A organização não deixa o GITHUB_TOKEN abrir PR. Com NOTAS_PAT (PAT com escrita aqui) o PR
+          # sai sozinho; sem ele, a branch é enviada e o Discord recebe o link para abrir o PR.
+          GH_TOKEN: ${{ secrets.NOTAS_PAT || github.token }}
+          WEBHOOK_URL: https://discord.com/api/webhooks/${{ secrets.DISCORD_WEBHOOK_ID }}/${{ secrets.DISCORD_WEBHOOK_TOKEN }}
           TITULO: ${{ steps.gerar.outputs.titulo }}
           IA: ${{ steps.gerar.outputs.ia }}
         run: |
@@ -72,6 +77,10 @@ jobs:
             "Merge = página publicada + resumo da versão no Discord da diretoria.")
           if [ -n "$ABERTO" ]; then
             gh pr edit "$ABERTO" --title "$TITULO" --body "$CORPO"
-          else
-            gh pr create --base main --head "$BRANCH" --title "$TITULO" --body "$CORPO"
+          elif ! gh pr create --base main --head "$BRANCH" --title "$TITULO" --body "$CORPO"; then
+            LINK="https://github.com/$GITHUB_REPOSITORY/compare/main...$BRANCH?expand=1&title=$(jq -rn --arg t "$TITULO" '$t|@uri')"
+            MSG=$(printf '📝 **Rascunho das notas pronto: %s**\nRevise e abra o PR (um clique): %s\n%s' "$TITULO" "$LINK" \
+              "$( [ "$IA" = sim ] && echo 'Texto redigido pelo Claude.' || echo 'Sem ANTHROPIC_API_KEY: itens [REESCREVER] trazem só o título do card.')")
+            jq -n --arg d "$MSG" '{embeds:[{description:$d,color:16776960}]}' \
+              | curl -sS --fail-with-body -X POST -H 'Content-Type: application/json' -d @- "$WEBHOOK_URL"
           fi
