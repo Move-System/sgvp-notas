@@ -1,0 +1,56 @@
+{
+  "painel": null,
+  "servico": "v0.21.0",
+  "cards": {
+    "1586": {
+      "id": 1586,
+      "title": "Comissão - Erros durante apresentação",
+      "type": "Bug"
+    },
+    "1650": {
+      "id": 1650,
+      "title": "Part 3 - Jacarei - Registro automatico de autores quando projeto é da mesa diretora",
+      "type": "Story"
+    },
+    "1680": {
+      "id": 1680,
+      "title": "24 - Relatório de presença sai vazio e cadastro de documento dá 500 quando o banco não define o schema",
+      "type": "Bug"
+    },
+    "1683": {
+      "id": 1683,
+      "title": "27 - Agente Glowroot opcional na imagem do backend",
+      "type": "Story"
+    },
+    "1713": {
+      "id": 1713,
+      "title": "Polling das telas em sessão: estado-participante e documento/v3 caros e relidos em rajada (versão em memória + leitura em lote)",
+      "type": "Bug"
+    },
+    "1728": {
+      "id": 1728,
+      "title": "Integração Sino: todos os arquivos como anexos, reimportação atualiza e Word vira PDF",
+      "type": "Story"
+    },
+    "1729": {
+      "id": 1729,
+      "title": "Integração Sino: importar emendas e pareceres (filhos da matéria)",
+      "type": "Story"
+    },
+    "1731": {
+      "id": 1731,
+      "title": "Vereador: filtro da pauta por tipo de documento, ligado por parâmetro da câmara",
+      "type": "Story"
+    },
+    "1738": {
+      "id": 1738,
+      "title": "Votação em bloco: tipos de documento diferentes: o bloco adota o maior quórum (parâmetro da câmara)",
+      "type": "Story"
+    },
+    "1739": {
+      "id": 1739,
+      "title": "Tribuna: mostrar o resultado do sorteio no painel público (discussão estática), acionado pela mesa na tela de controle da tribuna",
+      "type": "Story"
+    }
+  }
+}
