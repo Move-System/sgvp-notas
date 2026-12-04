@@ -1,0 +1,67 @@
+name: Anúncio da versão
+
+# Edição nova entrou na main (merge do rascunho) → resumo curto para CEO, PO e comercial no
+# Discord, com o link da página. Lido do próprio index.html publicado: o que a diretoria recebe
+# é exatamente o que a câmara lê. Webhook próprio (DISCORD_DIRETORIA_WEBHOOK_*) se existir;
+# senão o mesmo canal dos devs.
+on:
+  push:
+    branches: [main]
+    paths: [index.html]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  anuncio:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: false
+          fetch-depth: 2
+
+      - name: Só quando o topo mudou
+        id: topo
+        run: |
+          topo() { grep -m1 -oE '<article class="release" id="[^"]+"' "$1" | cut -d'"' -f4; }
+          AGORA=$(topo index.html)
+          ANTES=$(git show HEAD~1:index.html 2>/dev/null > /tmp/antes.html && topo /tmp/antes.html || true)
+          echo "novo=$([ "$AGORA" != "$ANTES" ] || [ "${{ github.event_name }}" = workflow_dispatch ] && echo sim || echo nao)" >> "$GITHUB_OUTPUT"
+          echo "id=$AGORA" >> "$GITHUB_OUTPUT"
+
+      - name: Postar resumo
+        if: steps.topo.outputs.novo == 'sim'
+        env:
+          ID: ${{ steps.topo.outputs.id }}
+          URL: https://move-system.github.io/sgvp-notas/#${{ steps.topo.outputs.id }}
+          HOOK_DIR: ${{ secrets.DISCORD_DIRETORIA_WEBHOOK_ID && format('https://discord.com/api/webhooks/{0}/{1}', secrets.DISCORD_DIRETORIA_WEBHOOK_ID, secrets.DISCORD_DIRETORIA_WEBHOOK_TOKEN) || '' }}
+          HOOK_DEV: https://discord.com/api/webhooks/${{ secrets.DISCORD_WEBHOOK_ID }}/${{ secrets.DISCORD_WEBHOOK_TOKEN }}
+        run: |
+          python3 - > /tmp/msg.txt <<'PY'
+          import html, os, re
+          s = open("index.html", encoding="utf-8").read()
+          a = re.search(r'<article class="release" id="%s">(.*?)</article>' % re.escape(os.environ["ID"]), s, re.S).group(1)
+          limpa = lambda t: html.unescape(re.sub(r"<[^>]+>", "", t)).strip()
+          titulo = limpa(re.search(r'<h2 class="versao">(.*?)</h2>', a, re.S).group(1))
+          data = limpa(re.findall(r'<p class="eyebrow">.*?<span>([^<]+)</span>', a, re.S)[0])
+          ficha = dict(re.findall(r"<dt>(.*?)</dt><dd>(.*?)</dd>", a))
+          out = [f"📣 **SGVP — {titulo}** · {data}", ""]
+          icone = {"Novidades": "✨", "Melhorias": "🔧", "Correções": "🩹"}
+          for g in re.findall(r'<section class="grupo.*?</section>', a, re.S):
+              nome = limpa(re.search(r"<h3>(.*?)</h3>", g).group(1))
+              itens = [limpa(i) for i in re.findall(r"<li>(.*?)</li>", g, re.S)]
+              areas = [limpa(x) for x in re.findall(r"<h4>(.*?)</h4>", g)]
+              out.append(f"{icone.get(nome, '•')} **{nome} ({len(itens)})** — {', '.join(areas)}")
+              for i in itens[:3]:
+                  out.append(f"   • {i if len(i) < 160 else i[:157] + '…'}")
+              if len(itens) > 3:
+                  out.append(f"   • …e mais {len(itens) - 3}")
+          out += ["", f"Painel {ficha.get('Painel', '—')} · Serviço {ficha.get('Serviço', '—')}",
+                  f"Notas completas: {os.environ['URL']}"]
+          print("\n".join(out))
+          PY
+          cat /tmp/msg.txt
+          jq -n --rawfile d /tmp/msg.txt '{embeds:[{description:($d|.[0:4000]),color:3447003}]}' \
+            | curl -sS --fail-with-body -X POST -H 'Content-Type: application/json' -d @- "${HOOK_DIR:-$HOOK_DEV}"
