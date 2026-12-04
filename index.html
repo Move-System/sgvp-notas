@@ -606,21 +606,77 @@
 
         <section class="grupo g-novo">
           <div class="grupo-titulo">
-            <h3>Novidades</h3><span class="linha"></span><span class="conta">9</span>
+            <h3>Novidades</h3><span class="linha"></span><span class="conta">6</span>
           </div>
 
           <div class="area">
-            <h4>A revisar</h4>
+            <h4>Discussão</h4>
             <ul>
-              <li>[REESCREVER] Registro automatico de autores quando projeto é da mesa diretora</li>
-              <li>[REESCREVER] Agente Glowroot opcional na imagem do backend</li>
-              <li>[REESCREVER] Integração Sino: todos os arquivos como anexos, reimportação atualiza e Word vira PDF</li>
-              <li>[REESCREVER] Integração Sino: importar emendas e pareceres (filhos da matéria)</li>
-              <li>[REESCREVER] Vereador: filtro da pauta por tipo de documento, ligado por parâmetro da câmara</li>
-              <li>[REESCREVER] Votação em bloco: tipos de documento diferentes: o bloco adota o maior quórum (parâmetro da câmara)</li>
-              <li>[REESCREVER] Tribuna: mostrar o resultado do sorteio no painel público (discussão estática), acionado pela mesa na tela de controle da tribuna</li>
-              <li>[REESCREVER] Assinatura digital e console de áudio desligáveis por configuração</li>
-              <li>[REESCREVER] Tela do operador: número do item da pauta ao lado de cada documento</li>
+              <li>Quando o autor do documento é um grupo de autores (Mesa Diretora, uma comissão), todos os membros do grupo entram como autores na discussão, com direito de fala.</li>
+            </ul>
+          </div>
+
+          <div class="area">
+            <h4>Vereador</h4>
+            <ul>
+              <li>Filtro da pauta por tipo de documento (Requerimentos, Projetos de Lei, Indicações…), ao lado do filtro de momento, com a pauta inteira a um clique. Liga por parâmetro da câmara; desligado, nada muda.</li>
+            </ul>
+          </div>
+
+          <div class="area">
+            <h4>Votação</h4>
+            <ul>
+              <li>A votação em bloco aceita documentos de quóruns diferentes, e o bloco adota o quórum mais exigente entre os selecionados. Liga por parâmetro da câmara.</li>
+            </ul>
+          </div>
+
+          <div class="area">
+            <h4>Tribuna</h4>
+            <ul>
+              <li>Na tela de controle da tribuna, a mesa pode mostrar o resultado do sorteio da ordem dos oradores no painel público.</li>
+            </ul>
+          </div>
+
+          <div class="area">
+            <h4>Operador</h4>
+            <ul>
+              <li>A lista de documentos da tela do operador mostra o número do item da pauta ao lado de cada documento. A numeração recomeça a cada momento, e o documento leva o número junto quando desce para o fim da lista.</li>
+            </ul>
+          </div>
+
+          <div class="area">
+            <h4>Integração Sino</h4>
+            <ul>
+              <li>Emendas e pareceres da matéria passam a ser importados e entram como documentos da sessão, logo abaixo da matéria a que se referem. Com quórum vão a votação; sem quórum, a leitura.</li>
+            </ul>
+          </div>
+
+        </section>
+
+        <section class="grupo g-melhoria">
+          <div class="grupo-titulo">
+            <h3>Melhorias</h3><span class="linha"></span><span class="conta">4</span>
+          </div>
+
+          <div class="area">
+            <h4>Integração Sino</h4>
+            <ul>
+              <li>Todos os arquivos da matéria entram como anexos, na ordem da Sino. Reimportar a sessão atualiza o arquivo que mudou na Sino, e o arquivo Word é convertido em PDF.</li>
+            </ul>
+          </div>
+
+          <div class="area">
+            <h4>Sessão</h4>
+            <ul>
+              <li>As telas da sessão ficaram mais leves. A pauta deixou de ser relida por todas as telas ao mesmo tempo a cada mudança, e os comandos da mesa não esperam mais na fila.</li>
+            </ul>
+          </div>
+
+          <div class="area">
+            <h4>Instalação na câmara</h4>
+            <ul>
+              <li>A assinatura digital e o console de áudio podem ser desligados por configuração, para instalações sem esses serviços.</li>
+              <li>O monitoramento de desempenho do serviço passa a ser opcional, para instalações dentro da própria câmara.</li>
             </ul>
           </div>
 
@@ -628,16 +684,27 @@
 
         <section class="grupo g-correcao">
           <div class="grupo-titulo">
-            <h3>Correções</h3><span class="linha"></span><span class="conta">4</span>
+            <h3>Correções</h3><span class="linha"></span><span class="conta">3</span>
           </div>
 
           <div class="area">
-            <h4>A revisar</h4>
+            <h4>Comissões</h4>
             <ul>
-              <li>[REESCREVER] Erros durante apresentação</li>
-              <li>[REESCREVER] Relatório de presença sai vazio e cadastro de documento dá 500 quando o banco não define o schema</li>
-              <li>[REESCREVER] Polling das telas em sessão: estado-participante e documento/v3 caros e relidos em rajada (versão em memória + leitura em lote)</li>
-              <li>[REESCREVER] Cadastro de certificado A1 falha quando o signer está na rede interna</li>
+              <li>A votação nas comissões dava erro ao iniciar, ao votar e ao encerrar, e depois dela não era possível iniciar a votação normal do documento.</li>
+            </ul>
+          </div>
+
+          <div class="area">
+            <h4>Relatórios</h4>
+            <ul>
+              <li>Em algumas instalações, o relatório de presença saía em branco e o cadastro de documento dava erro.</li>
+            </ul>
+          </div>
+
+          <div class="area">
+            <h4>Assinatura</h4>
+            <ul>
+              <li>Com o serviço de assinatura instalado na rede interna da câmara, a conferência do certificado A1 no cadastro de usuário falhava e a assinatura não encontrava o certificado salvo.</li>
             </ul>
           </div>
 
