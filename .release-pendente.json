@@ -1,5 +1,5 @@
 {
-  "painel": null,
+  "painel": "v2.20.0",
   "servico": "v0.21.0",
   "cards": {
     "1586": {
@@ -50,6 +50,21 @@
     "1739": {
       "id": 1739,
       "title": "Tribuna: mostrar o resultado do sorteio no painel público (discussão estática), acionado pela mesa na tela de controle da tribuna",
+      "type": "Story"
+    },
+    "1676": {
+      "id": 1676,
+      "title": "20 - Assinatura digital e console de áudio desligáveis por configuração",
+      "type": "Story"
+    },
+    "1681": {
+      "id": 1681,
+      "title": "25 - Cadastro de certificado A1 falha quando o signer está na rede interna",
+      "type": "Bug"
+    },
+    "1741": {
+      "id": 1741,
+      "title": "Tela do operador: número do item da pauta ao lado de cada documento",
       "type": "Story"
     }
   }
