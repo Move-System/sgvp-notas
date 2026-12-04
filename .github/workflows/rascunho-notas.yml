@@ -1,0 +1,77 @@
+name: Rascunho das notas
+
+# Disparado pelo post-release.yml de sgvp-online e sgvp-backend-api (repository_dispatch
+# "release-publicado", payload {repo, tag, cards}). Abre ou atualiza UM PR de rascunho com a
+# edição nova no topo do index.html. Painel e Serviço da mesma semana caem no mesmo PR.
+# Merge do PR = página publicada (pages.yml) + resumo para a diretoria (anuncio.yml).
+on:
+  repository_dispatch:
+    types: [release-publicado]
+  workflow_dispatch:
+    inputs:
+      payload:
+        description: 'JSON {"repo":"Move-System/sgvp-online","tag":"v2.20.0","cards":[{"id":1,"type":"Bug","title":"..."}]}'
+        required: true
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: rascunho-notas
+  cancel-in-progress: false
+
+env:
+  BRANCH: notas/rascunho
+
+jobs:
+  rascunho:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: false
+          fetch-depth: 0
+
+      - name: Parte do rascunho aberto, ou da main
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "sgvp-release-bot"
+          git config user.email "release-bot@users.noreply.github.com"
+          ABERTO=$(gh pr list --head "$BRANCH" --state open --json number -q '.[0].number')
+          if [ -n "$ABERTO" ]; then
+            git checkout -B "$BRANCH" "origin/$BRANCH"
+          else
+            git checkout -B "$BRANCH" origin/main
+            # Estado do rascunho anterior (já mergeado) não vale para a edição nova.
+            rm -f .release-pendente.json
+          fi
+          echo "ABERTO=$ABERTO" >> "$GITHUB_ENV"
+
+      - name: Gerar edição
+        id: gerar
+        env:
+          PAYLOAD: ${{ github.event_name == 'repository_dispatch' && toJSON(github.event.client_payload) || inputs.payload }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          CLAUDE_MODEL: ${{ vars.CLAUDE_MODEL || 'claude-sonnet-5-5' }}
+        run: python3 .github/scripts/rascunho_notas.py
+
+      - name: Commit e PR
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TITULO: ${{ steps.gerar.outputs.titulo }}
+          IA: ${{ steps.gerar.outputs.ia }}
+        run: |
+          git add index.html .release-pendente.json
+          git commit -m "$TITULO"
+          git push -f origin "$BRANCH"
+          CORPO=$(printf '%s\n\n%s\n\n%s\n' \
+            "Rascunho gerado a partir do release publicado. Revise antes do merge: linguagem de uso, sem nome de câmara, correções pelo sintoma (ver README)." \
+            "$( [ "$IA" = sim ] && echo 'Texto redigido pelo Claude a partir dos cards.' || echo '⚠️ Sem ANTHROPIC_API_KEY: itens marcados [REESCREVER] trazem só o título do card.')" \
+            "Merge = página publicada + resumo da versão no Discord da diretoria.")
+          if [ -n "$ABERTO" ]; then
+            gh pr edit "$ABERTO" --title "$TITULO" --body "$CORPO"
+          else
+            gh pr create --base main --head "$BRANCH" --title "$TITULO" --body "$CORPO"
+          fi
