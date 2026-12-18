@@ -463,7 +463,7 @@
   <header class="masthead">
     <p class="produto">SGVP · Sistema de Gestão de Votação e Plenário</p>
     <h1>Notas de Versão</h1>
-    <p class="sub">21 edições publicadas<br>Atualizado em 18 de dezembro de 2026</p>
+    <p class="sub">22 edições publicadas<br>Atualizado em 18 de dezembro de 2026</p>
   </header>
 
   <div class="layout">
@@ -472,7 +472,13 @@
       <h2>Edições</h2>
       <ol>
         <li>
-          <a href="#v2-23-0" aria-current="true">
+          <a href="#v2-24-0" aria-current="true">
+            <span class="v">V. 2.24.0</span>
+            <span class="d">18 dez 2026</span>
+          </a>
+        </li>
+        <li>
+          <a href="#v2-23-0">
             <span class="v">V. 2.23.0</span>
             <span class="d">18 dez 2026</span>
           </a>
@@ -602,10 +608,82 @@
 
     <main>
 
-      <article class="release" id="v2-23-0">
+      <article class="release" id="v2-24-0">
         <header class="release-head">
           <p class="eyebrow">
             <span class="selo">Versão vigente</span>
+            <span>18 de dezembro de 2026</span>
+          </p>
+          <h2 class="versao">Versão <span class="num">2.24.0</span></h2>
+          <dl class="ficha">
+            <div><dt>Painel</dt><dd>v2.24.0</dd></div>
+            <div><dt>Serviço</dt><dd>v0.24.0</dd></div>
+            <div><dt>Itens</dt><dd>7</dd></div>
+          </dl>
+        </header>
+
+        <section class="grupo g-melhoria">
+          <div class="grupo-titulo">
+            <h3>Melhorias</h3><span class="linha"></span><span class="conta">3</span>
+          </div>
+
+          <div class="area">
+            <h4>Discussão</h4>
+            <ul>
+              <li>Novo ajuste no tipo de documento, “Vereador pode se inscrever para discussão”: desligado, só o autor entra na lista de discussão daquele tipo.</li>
+            </ul>
+          </div>
+
+          <div class="area">
+            <h4>Presidente</h4>
+            <ul>
+              <li>No modo operador, o presidente inscreve vereadores na discussão pelo próprio controle, é avisado quando o tipo de documento não aceita inscrição e pode abrir e encerrar a discussão em bloco, com a inscrição valendo para todos os documentos do bloco.</li>
+            </ul>
+          </div>
+
+          <div class="area">
+            <h4>Transcrição</h4>
+            <ul>
+              <li>Agora dá para enviar o arquivo de áudio MP3 da sessão, inclusive o que o WhatsApp entrega como .mpeg. A tela mostra o motivo quando a transcrição falha e permite refazê-la.</li>
+            </ul>
+          </div>
+
+        </section>
+
+        <section class="grupo g-correcao">
+          <div class="grupo-titulo">
+            <h3>Correções</h3><span class="linha"></span><span class="conta">4</span>
+          </div>
+
+          <div class="area">
+            <h4>Tribuna</h4>
+            <ul>
+              <li>Ao finalizar a tribuna ou encerrar a discussão, o cronômetro voltava a mostrar o orador e o tempo da fala encerrada, e o áudio da fala em andamento era descartado, ficando sem transcrição para a ata.</li>
+            </ul>
+          </div>
+
+          <div class="area">
+            <h4>Presidente</h4>
+            <ul>
+              <li>Na tela nova, o placar contava no total quem não vota, mostrava o voto em texto técnico, continuava “em votação” depois do cancelamento e deixava o documento já votado no meio da lista.</li>
+              <li>No modo operador, o controle da discussão não trocava de documento sem recarregar a página.</li>
+            </ul>
+          </div>
+
+          <div class="area">
+            <h4>Transcrição</h4>
+            <ul>
+              <li>Quando o vídeo do YouTube não podia ser baixado, a transcrição ficava “em andamento” para sempre. Agora aparece como falha, com o motivo.</li>
+            </ul>
+          </div>
+
+        </section>
+
+      </article>
+
+      <article class="release" id="v2-23-0">
+        <header class="release-head">
+          <p class="eyebrow">
             <span>18 de dezembro de 2026</span>
           </p>
           <h2 class="versao">Versão <span class="num">2.23.0</span></h2>
